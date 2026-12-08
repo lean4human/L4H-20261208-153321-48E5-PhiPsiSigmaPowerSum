@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-153321-48E5-PhiPsiSigmaPowerSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2 and every natural exponent k ≥ 2, aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ.",
+          "title": "Power-sum lower bound for φ, ψ and σ",
+          "value": "This records a bound on the power sum for all integer exponents from two onward."
+        },
+        "zh": {
+          "statement": "对任意自然数 n ≥ 2 和自然数 k ≥ 2，令 a 为欧拉函数 φ(n)，b 为戴德金 ψ(n)，c 为 n 的正因子和 σ(n)。有 aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ。",
+          "title": "φ、ψ、σ 的幂和下界",
+          "value": "统一给出所有整数指数 k ≥ 2 时三个函数的幂和下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. Sándor",
+          "K. Gryszka"
+        ],
+        "locator": "§2, p. 2, introductory bound 2 (Power sum)",
+        "path": "README.md",
+        "prior_credit": "Dimitrov credits his earlier papers for low powers in §2. J. Sándor and K. Gryszka, On certain inequalities for φ, ψ, σ and related functions, III (2025) gives the cited bound at Theorem 8, inequality (10).",
+        "revision": "b6745f145a9b7545043397b0ff18c2e826cd778f",
+        "sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61"
+      },
+      "state": "preparing",
+      "target_digest": "c107df3a6ddaa4e1501dff2b3a898bafd6a744f6cc31e84c7054fbe550ce259a"
+    }
+  }
 }
