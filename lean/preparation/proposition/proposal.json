@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\varphi^{k}(n)+\\psi^{k}(n)+\\sigma^{k}(n)\\geq(n-1)^{k}+2(n+1)^{k}",
+      "id": "bound",
+      "lean_fragment": "a ^ k + b ^ k + c ^ k ≥ (N - 1) ^ k + 2 * (N + 1) ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b6745f145a9b7545043397b0ff18c2e826cd778f",
+  "reading": {
+    "en": {
+      "contribution": "The requested formalization preserves the quantified domain and the explicit lower bound aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ.",
+      "credit": "Dimitrov credits his earlier papers for low powers in §2. J. Sándor and K. Gryszka, On certain inequalities for φ, ψ, σ and related functions, III (2025) gives the cited bound at Theorem 8, inequality (10).",
+      "motivation": "This records a bound on the power sum for all integer exponents from two onward.",
+      "statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2 and every natural exponent k ≥ 2, aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ.",
+      "title": "Power-sum lower bound for φ, ψ and σ"
+    },
+    "zh": {
+      "contribution": "本题要求形式化原不等式的量词、算术函数及所给下界 aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ。",
+      "credit": "原文第 2 节将这条不等式归为前人成果。证明与归属见 J. Sándor and K. Gryszka, On certain inequalities for φ, ψ, σ and related functions, III (2025)，Theorem 8, inequality (10)。",
+      "motivation": "统一给出所有整数指数 k ≥ 2 时三个函数的幂和下界。",
+      "statement": "对任意自然数 n ≥ 2 和自然数 k ≥ 2，令 a 为欧拉函数 φ(n)，b 为戴德金 ψ(n)，c 为 n 的正因子和 σ(n)。有 aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ。",
+      "title": "φ、ψ、σ 的幂和下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-153321-48E5-PhiPsiSigmaPowerSum",
+  "review_scope": {
+    "boundary_cases": "The bound includes n = 2 and the minimum exponent k = 2. Subtractions in the displayed bound use real arithmetic.",
+    "correspondence": {
+      "conclusion": "aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ.",
+      "correspondence": "Map n to its real cast N and the three arithmetic functions to a,b,c in source order. The inequality in the Lean conclusion is a ^ k + b ^ k + c ^ k ≥ (N - 1) ^ k + 2 * (N + 1) ^ k.",
+      "definitions": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+      "hypotheses": "For every natural number n ≥ 2 and every natural exponent k ≥ 2.",
+      "reviewer": "site-review-jCSiZF9NE1y0LNmHIGcBjCwkpiGIHQmPQ-slqAMelMU",
+      "scope": "This is the displayed bound recalled in the introduction. Its original proof is attributed to the references above.",
+      "source_statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2 and every natural exponent k ≥ 2, aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ."
+    },
+    "dependencies": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+    "domains": "For every natural number n ≥ 2 and every natural exponent k ≥ 2, Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n.",
+    "nonvacuity": "n = 2 gives a = 1, b = 3 and c = 3 and attains the lower bound at the minimum admissible exponent.",
+    "preparer": "site-publication-b6745f145a9b7545043397b0ff18c2e826cd778f",
+    "reviewer": "site-review-jCSiZF9NE1y0LNmHIGcBjCwkpiGIHQmPQ-slqAMelMU",
+    "source_sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61",
+    "target_digest": "c107df3a6ddaa4e1501dff2b3a898bafd6a744f6cc31e84c7054fbe550ce259a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. Sándor",
+      "K. Gryszka"
+    ],
+    "locator": "§2, p. 2, introductory bound 2 (Power sum)",
+    "path": "README.md",
+    "prior_credit": "Dimitrov credits his earlier papers for low powers in §2. J. Sándor and K. Gryszka, On certain inequalities for φ, ψ, σ and related functions, III (2025) gives the cited bound at Theorem 8, inequality (10).",
+    "revision": "b6745f145a9b7545043397b0ff18c2e826cd778f",
+    "sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61"
+  },
+  "source_digest": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61",
+  "sources": {
+    "README.md": {
+      "sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 2 ≤ k →\n  let a : ℝ := Nat.totient n\n  let b : ℝ := (n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1)) : ℕ)\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  a ^ k + b ^ k + c ^ k ≥ (N - 1) ^ k + 2 * (N + 1) ^ k\n)\n",
+    "state": "preparing",
+    "target_digest": "c107df3a6ddaa4e1501dff2b3a898bafd6a744f6cc31e84c7054fbe550ce259a"
+  },
+  "target_id": "proposition"
+}

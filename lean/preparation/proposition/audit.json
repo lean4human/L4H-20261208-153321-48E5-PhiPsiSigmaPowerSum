@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest pair n=2,k=2 gives 1+9+9=1+18. Every prime input gives equality for each admissible k. n<2 and k<2 are excluded. There is no division or limit.",
+      "clause": "bound",
+      "conclusion": "a^k+b^k+c^k >= (N-1)^k+2*(N+1)^k is precisely the endpoint formula; the exponent is applied separately to each function value and shifted real base.",
+      "definitions": "The real a,b,c are respectively Euler totient, the product-form Dedekind psi, and sigma_1 at n; N is the real cast of n. Distinct prime factors and positive valuations implement the multiplicative definition in section 1.",
+      "dependencies": "The file only imports Mathlib and defines the arithmetic-function proposition; no unverified result is a premise. Coercions precede powers, and N-1 is real subtraction.",
+      "hypotheses": "Both n>=2 and k>=2 are explicit. No exponent-one extension or real-exponent generalization is inserted.",
+      "nonvacuity": "The permitted pair (2,2) is an explicit witness to the assumptions and gives 19=19.",
+      "quantifiers": "Universal n : Nat and k : Nat, with 2<=n and 2<=k; these encode the source integer domains exactly.",
+      "scope_and_credit": "The manuscript credits the earlier low-power work of Dimitrov and the full k>=2 theorem of J. Sandor and K. Gryszka, Theorem 8 (10). The target is prior written work awaiting formal proof, not a newly conjectured or newly proved result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df7ecd0abb79d826ef9eb31703ae60629322645542db9629efd700e3e8e5eed4",
+  "repository": "lean4human/L4H-20261208-153321-48E5-PhiPsiSigmaPowerSum",
+  "reviewer_operation": "site-review-jCSiZF9NE1y0LNmHIGcBjCwkpiGIHQmPQ-slqAMelMU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the entire assigned power-sum manuscript and Lean string. The target is the full recalled endpoint inequality for n>=2 and integer k>=2; the single bound clause covers each powered term, coefficient and domain. Its excerpt occurs in the source quotation and manuscript and its Lean fragment occurs in the complete target. The separate stronger intermediate inequality in the cited 2025 paper is outside the recalled assertion and is not claimed to have been formalized here. All assigned source and target bytes were independently hashed.",
+  "source_digest": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61",
+  "target_id": "proposition"
+}
