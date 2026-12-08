@@ -24,6 +24,30 @@
           "value": "统一给出所有整数指数 k ≥ 2 时三个函数的幂和下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes n = 2 and the minimum exponent k = 2. Subtractions in the displayed bound use real arithmetic.",
+        "correspondence": {
+          "conclusion": "aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ.",
+          "correspondence": "Map n to its real cast N and the three arithmetic functions to a,b,c in source order. The inequality in the Lean conclusion is a ^ k + b ^ k + c ^ k ≥ (N - 1) ^ k + 2 * (N + 1) ^ k.",
+          "definitions": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+          "hypotheses": "For every natural number n ≥ 2 and every natural exponent k ≥ 2.",
+          "reviewer": "site-review-jCSiZF9NE1y0LNmHIGcBjCwkpiGIHQmPQ-slqAMelMU",
+          "scope": "This is the displayed bound recalled in the introduction. Its original proof is attributed to the references above.",
+          "source_statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2 and every natural exponent k ≥ 2, aᵏ + bᵏ + cᵏ ≥ (n−1)ᵏ + 2(n+1)ᵏ."
+        },
+        "dependencies": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+        "domains": "For every natural number n ≥ 2 and every natural exponent k ≥ 2, Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n.",
+        "evidence": {
+          "audit_sha256": "ce4a42cc72406e2969a1e9f8821c6e1ff04cd914aaa3479a2abc19aa22e6496c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df7ecd0abb79d826ef9eb31703ae60629322645542db9629efd700e3e8e5eed4"
+        },
+        "nonvacuity": "n = 2 gives a = 1, b = 3 and c = 3 and attains the lower bound at the minimum admissible exponent.",
+        "preparer": "site-publication-b6745f145a9b7545043397b0ff18c2e826cd778f",
+        "reviewer": "site-review-jCSiZF9NE1y0LNmHIGcBjCwkpiGIHQmPQ-slqAMelMU",
+        "source_sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61",
+        "target_digest": "c107df3a6ddaa4e1501dff2b3a898bafd6a744f6cc31e84c7054fbe550ce259a"
+      },
       "source": {
         "authors": [
           "J. Sándor",
@@ -35,7 +59,7 @@
         "revision": "b6745f145a9b7545043397b0ff18c2e826cd778f",
         "sha256": "98e397c4196b761ed353a3984a425bf735a6cc17daf2827ec95baaab6e1ecf61"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c107df3a6ddaa4e1501dff2b3a898bafd6a744f6cc31e84c7054fbe550ce259a"
     }
   }
