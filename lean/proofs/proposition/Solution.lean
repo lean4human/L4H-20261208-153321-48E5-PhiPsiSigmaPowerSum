@@ -6,11 +6,9 @@ With a = φ(n), b = ψ(n), c = σ(n): φ(n) ≤ n - 1, φ(n) + ψ(n) ≥ 2n (exp
 prime-power products), and σ(n) ≥ ψ(n) factor by factor. Setting s = n - 1 - φ(n) ≥ 0,
 both b and c are at least n + 1 + s, and the increment (x + s)^k - x^k grows with x ≥ 0. -/
 
-namespace PhiPsiSigmaPowerSumProof
-
 open Finset in
 /-- For `0 ≤ a ≤ v` and `0 ≤ s`, the increment `(s + x) ^ k - x ^ k` is larger at `x = v`. -/
-theorem pow_increment_mono (a v s : ℝ) (k : ℕ) (ha : 0 ≤ a) (hav : a ≤ v) (hs : 0 ≤ s) :
+theorem phiPsi_pow_increment_mono (a v s : ℝ) (k : ℕ) (ha : 0 ≤ a) (hav : a ≤ v) (hs : 0 ≤ s) :
     (s + a) ^ k - a ^ k ≤ (s + v) ^ k - v ^ k := by
   have e1 := geom_sum₂_mul_add s a k
   have e2 := geom_sum₂_mul_add s v k
@@ -27,7 +25,7 @@ theorem pow_increment_mono (a v s : ℝ) (k : ℕ) (ha : 0 ≤ a) (hav : a ≤ v
   linarith
 
 /-- The real inequality behind the bound: `a ≤ N - 1` and `b, c ≥ 2N - a`. -/
-theorem real_core (a b c N : ℝ) (k : ℕ) (ha : 0 ≤ a) (haN : a ≤ N - 1)
+theorem phiPsi_real_core (a b c N : ℝ) (k : ℕ) (ha : 0 ≤ a) (haN : a ≤ N - 1)
     (hb : 2 * N - a ≤ b) (hc : 2 * N - a ≤ c) :
     (N - 1) ^ k + 2 * (N + 1) ^ k ≤ a ^ k + b ^ k + c ^ k := by
   obtain ⟨s, hs_def⟩ : ∃ s : ℝ, s = N - 1 - a := ⟨_, rfl⟩
@@ -35,14 +33,14 @@ theorem real_core (a b c N : ℝ) (k : ℕ) (ha : 0 ≤ a) (haN : a ≤ N - 1)
   have hv : 0 ≤ N + 1 := by linarith
   have hb' : (s + (N + 1)) ^ k ≤ b ^ k := pow_le_pow_left₀ (by linarith) (by linarith) k
   have hc' : (s + (N + 1)) ^ k ≤ c ^ k := pow_le_pow_left₀ (by linarith) (by linarith) k
-  have hmono := pow_increment_mono a (N + 1) s k ha (by linarith) hs
+  have hmono := phiPsi_pow_increment_mono a (N + 1) s k ha (by linarith) hs
   have hvk : (N + 1) ^ k ≤ (s + (N + 1)) ^ k := pow_le_pow_left₀ hv (by linarith) k
   have hN : N - 1 = s + a := by linarith
   rw [hN]
   linarith
 
 /-- If `0 ≤ v i ≤ u i`, then `∏ (u - v) + ∏ (u + v) ≥ 2 ∏ u`. -/
-theorem prod_key {ι : Type*} (S : Finset ι) (u v : ι → ℝ) (hv : ∀ i ∈ S, 0 ≤ v i)
+theorem phiPsi_prod_key {ι : Type*} (S : Finset ι) (u v : ι → ℝ) (hv : ∀ i ∈ S, 0 ≤ v i)
     (huv : ∀ i ∈ S, v i ≤ u i) :
     2 * ∏ i ∈ S, u i ≤ ∏ i ∈ S, (u i - v i) + ∏ i ∈ S, (u i + v i) ∧
     ∏ i ∈ S, (u i - v i) ≤ ∏ i ∈ S, (u i + v i) ∧ 0 ≤ ∏ i ∈ S, (u i - v i) := by
@@ -63,9 +61,6 @@ theorem prod_key {ι : Type*} (S : Finset ι) (u v : ι → ℝ) (hv : ∀ i ∈
     · exact mul_le_mul (by linarith) h2 h3 (by linarith)
     · exact mul_nonneg (by linarith) h3
 
-end PhiPsiSigmaPowerSumProof
-
-open PhiPsiSigmaPowerSumProof in
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn k hk
   dsimp only
@@ -100,7 +95,7 @@ theorem wishpool_solution : wishpool_target_prop := by
     intro p _
     push_cast
     ring
-  have key := prod_key n.primeFactors (fun p => (p : ℝ) ^ (n.factorization p - 1) * p)
+  have key := phiPsi_prod_key n.primeFactors (fun p => (p : ℝ) ^ (n.factorization p - 1) * p)
     (fun p => (p : ℝ) ^ (n.factorization p - 1)) (fun p _ => by positivity)
     (fun p hp => by
       have h1 : (1 : ℝ) ≤ p := by exact_mod_cast (hprime p hp).one_le
@@ -133,4 +128,4 @@ theorem wishpool_solution : wishpool_target_prop := by
     linarith
   have hsig' : (((n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1)) : ℕ)) : ℝ)
       ≤ ((ArithmeticFunction.sigma 1 n : ℕ) : ℝ) := by exact_mod_cast hsig
-  exact real_core _ _ _ _ k (Nat.cast_nonneg _) hphi_lt (by linarith) (by linarith)
+  exact phiPsi_real_core _ _ _ _ k (Nat.cast_nonneg _) hphi_lt (by linarith) (by linarith)
